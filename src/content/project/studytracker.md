@@ -13,13 +13,13 @@ repository: https://github.com/Saxermi/study_tracker
 
 Studying Computational Science and Engineering involves quite a variety of work: attending lectures, solving mathematical exercises, implementing numerical methods, working on programming assignments and preparing for exams. For me, keeping track of this work is not just a matter of maintaining a list of deadlines. I also want to know where my time actually goes, how much work remains, which topics I have already revisited and whether my original estimates were realistic.
 
-I had tried several existing productivity and study applications, but I was never entirely satisfied with them. Some were good at organising tasks but did not provide the kind of time tracking I wanted. Others were primarily time trackers and did not reflect how I actually prepare for exams. I often ended up managing parts of my workflow in different applications or simply returning to paper.
+I first developed my study system during my Bachelor's degree. Over the years, I repeatedly tried to digitise it using various productivity and study applications, but I was never entirely satisfied with the results. In the end, the simplest solution was usually to write my to-dos on Post-it notes and keep a separate record of the time I had spent studying. Some applications were good at organising tasks, others at tracking time, but none quite matched the way I worked.
 
-StudyTracker grew out of these frustrations. Rather than learning another productivity system, I wanted to build a tool around the way I already study. It is a free, open-source, local-first web application that I use for my own studies.
+StudyTracker grew out of this frustration. Rather than learning another productivity system, I wanted to build a tool around the way I already study. It is a free, open-source, local-first web application that I use for my own studies.
 
 ## From paper notes to an exam preparation workspace
 
-During previous exam periods, I organised exercises on sheets of paper or Post-it notes, grouping them by subject and lecture week. I would select exercises from these lists, write them on a separate daily note, and cross them out once I had finished. It was a relatively simple system, but it worked well for me. The problem was that maintaining the lists manually, especially across multiple rounds of revision, became increasingly tedious.
+In particular, during exam preparation, I organised exercises on Post-it notes, grouped by subject and lecture week. I would select exercises more or less at random, transfer them to a separate daily note, and cross them out once I had finished. It was a relatively simple system, and it worked well for me. Keeping track of multiple rounds of revision was occasionally cumbersome, but the larger limitation was portability. I do not always study in the same place, and I wanted to be able to take my workflow with me rather than depend on a collection of physical notes.
 
 The digital Study Wall recreates this workflow. Exercises are grouped by subject and their original lecture week or exercise sheet. I can select a number of exercises from different subjects, add them to a daily note, and track which ones I have practised.
 
