@@ -27,7 +27,7 @@ By default, the wall only displays the exercise numbers, rather than the titles.
 
 ![Study Wall showing numbered exercises grouped by week and a daily note](/images/studytracker/study-wall.png)
 
-*The Study Wall, inspired by my previous paper-based approach to exam preparation.*
+_The Study Wall, inspired by my previous paper-based approach to exam preparation._
 
 The exam preparation workspace is also separate from ordinary semester work. Completing an assignment during the semester does not mean I never need to revisit it. I can therefore repeat exercises, record multiple attempts and compare them without losing the completion status or history of the original coursework.
 
@@ -41,13 +41,13 @@ StudyTracker records actual focus time against individual tasks or subjects, tra
 
 ![Dashboard showing the focus timer, weekly goal, recent sessions and time by subject](/images/studytracker/overview.png)
 
-*The semester overview combines task management and time tracking in one place.*
+_The semester overview combines task management and time tracking in one place._
 
 The application also provides a separate progress view for exam preparation. The idea is to distinguish time invested, exercises practised and the quality of an attempt. These are related but not interchangeable measures. Spending a long time on an exercise does not necessarily mean I have understood it, just as marking it as practised does not necessarily imply that I solved it independently.
 
 ![Insights showing focus hours per subject and the number of practised exercises](/images/studytracker/time-insights.png)
 
-*The Insights view makes it possible to see how study time and practice progress are distributed across courses.*
+_The Insights view makes it possible to see how study time and practice progress are distributed across courses._
 
 ## Planning the exam period
 
@@ -57,7 +57,7 @@ I prefer to keep this planning flexible. The objective is not to construct an al
 
 ![Exam planner with colour-coded study blocks, free days, exams and milestones](/images/studytracker/exam-planner.png)
 
-*The exam-period calendar. All screenshots in this article show a synthetic demonstration profile, not my personal study data.*
+_The exam-period calendar. All screenshots in this article show a synthetic demonstration profile, not my personal study data._
 
 The application also supports a project mode. For a larger deliverable, I can divide the work into suggested work blocks and independently completable to-dos. If I finish a block ahead of schedule, I can immediately start a task from the next one. Project completion is intentionally separate from exam practice and its assessments.
 
