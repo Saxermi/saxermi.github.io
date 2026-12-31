@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'project'>[];
+  map?: boolean;
+}
+const { projects, map = false } = Astro.props;
+---
+
+<div
+  class:list={['route', { map, compact: map && projects.length !== 5 }]}
+  role="group"
+  aria-label="Project trail"
+>
+  <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path
+      d={map
+        ? 'M 4 36 C 4 60 22 52 22 80 S 42 64 38 36 S 58 58 57 80 S 81 61 70 36'
+        : 'M 13 24 C 0 46 54 34 38 55 S 5 64 18 85'}
+      fill="none"
+      stroke="white"
+      stroke-width="2"
+      stroke-dasharray="5 5"
+      vector-effect="non-scaling-stroke"></path>
+  </svg>
+  {
+    projects.map(({ slug, data }, index) => (
+      <a href={`/projects/${slug}/`} title={data.title}>
+        <span>{String(index + 1).padStart(2, '0')}</span>
+        {map ? (
+          <span>{data.title}</span>
+        ) : (
+          <>
+            {data.category}
+            <span class="sr-only"> — {data.title}</span>
+          </>
+        )}
+      </a>
+    ))
+  }
+</div>

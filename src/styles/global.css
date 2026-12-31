@@ -2,15 +2,15 @@
 :root {
   font-family: Inter, Helvetica, Arial, sans-serif;
   color: #171717;
-  background: #f9f9f7;
+  background: #faf7ef;
   font-synthesis: none;
-  --bg: #f9f9f7;
+  --bg: #faf7ef;
   --text: #171717;
   --muted: #62635f;
   --line: #d9dad4;
-  --accent: #315fc9;
-  --panel: #eeefea;
-  --soft: #e6ebf8;
+  --accent: #a33312;
+  --panel: #f1ece1;
+  --soft: #ffcfb6;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
@@ -18,9 +18,9 @@
   --text: #edede8;
   --muted: #a9ada8;
   --line: #3a3e3b;
-  --accent: #93b3ff;
+  --accent: #ffac83;
   --panel: #222625;
-  --soft: #29344c;
+  --soft: #512b1d;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -29,9 +29,9 @@
     --text: #edede8;
     --muted: #a9ada8;
     --line: #3a3e3b;
-    --accent: #93b3ff;
+    --accent: #ffac83;
     --panel: #222625;
-    --soft: #29344c;
+    --soft: #512b1d;
     color-scheme: dark;
   }
 }
@@ -120,7 +120,7 @@ p + p {
   display: flex;
   align-items: center;
   gap: 30px;
-  min-height: 112px;
+  min-height: 85px;
   border-bottom: 1px solid var(--line);
 }
 .wordmark {
@@ -174,8 +174,8 @@ p + p {
   color: var(--muted);
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   cursor: pointer;
 }
 .theme-toggle[hidden] {
@@ -195,8 +195,8 @@ p + p {
 }
 .eyebrow {
   text-transform: uppercase;
-  font-size: 10px;
-  letter-spacing: 0.15em;
+  font-size: 12px;
+  letter-spacing: 0.1em;
   font-weight: 500;
   color: var(--muted);
   line-height: 1.5;
@@ -207,50 +207,6 @@ p + p {
 .muted {
   color: var(--muted);
 }
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 85px;
-  padding: 92px 0 86px;
-}
-.hero h1 {
-  margin: 20px 0 21px;
-}
-.hero-subtitle {
-  font-size: 17px;
-  color: var(--muted);
-  max-width: 330px;
-  line-height: 1.6;
-}
-.location {
-  margin-top: 34px;
-  color: var(--muted);
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.location:before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-  border-radius: 50%;
-}
-.intro {
-  padding-top: 36px;
-  font-size: 16px;
-  line-height: 1.85;
-}
-.intro p {
-  color: var(--muted);
-}
-.intro .intro-lead {
-  font-size: 22px;
-  line-height: 1.55;
-  color: var(--text);
-  letter-spacing: -0.025em;
-}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -259,9 +215,6 @@ p + p {
   font-size: 13px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 3px;
-}
-.intro .text-link {
-  margin-top: 27px;
 }
 .section {
   padding: 40px 0 58px;
@@ -308,7 +261,7 @@ p + p {
   color: var(--muted);
   max-width: 730px;
   line-height: 1.75;
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 10px;
 }
 .row-arrow {
@@ -322,7 +275,7 @@ p + p {
   margin-top: 16px;
 }
 .tags span {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   padding: 3px 8px;
   background: var(--panel);
@@ -334,7 +287,7 @@ p + p {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 42px;
-  margin: 0 0 70px;
+  margin-bottom: 70px;
 }
 .notes-callout h2 {
   font-size: 25px;
@@ -408,6 +361,10 @@ p + p {
 .split-section .entry + .entry {
   margin-top: 35px;
 }
+.entry li a {
+  display: inline-block;
+  padding-block: 4px;
+}
 .entry .eyebrow {
   margin-bottom: 9px;
 }
@@ -448,8 +405,12 @@ p + p {
 details {
   margin-top: 18px;
 }
+.publication pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 summary {
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
   color: var(--accent);
 }
@@ -477,6 +438,10 @@ code {
   color: var(--muted);
   margin: 0 0 20px;
 }
+.reading-layout > *,
+.split-section > * {
+  min-width: 0;
+}
 .reading-layout {
   display: grid;
   grid-template-columns: 200px 1fr;
@@ -486,6 +451,9 @@ code {
 .article-meta {
   font-size: 12px;
   color: var(--muted);
+}
+.article-meta .actions {
+  margin-top: 24px;
 }
 .article-meta p {
   margin-bottom: 15px;
@@ -686,10 +654,6 @@ code {
   .shell {
     width: min(1180px, calc(100% - 140px));
   }
-  .hero {
-    gap: 110px;
-    padding: 108px 0 96px;
-  }
 }
 @media (max-width: 900px) {
   .shell {
@@ -698,8 +662,8 @@ code {
   .site-header {
     gap: 18px;
     flex-wrap: wrap;
-    padding: 22px 0;
-    min-height: 100px;
+    padding: 15px 0 5px;
+    row-gap: 6px;
   }
   .site-header nav {
     order: 3;
@@ -708,15 +672,8 @@ code {
     justify-content: space-between;
     gap: 15px;
   }
-  .theme-toggle {
+  .atlas-toggle {
     margin-left: auto;
-  }
-  .hero {
-    gap: 40px;
-    padding: 65px 0;
-  }
-  .intro {
-    padding-top: 20px;
   }
   .split-section {
     grid-template-columns: 180px 1fr;
@@ -743,41 +700,15 @@ code {
     width: calc(100% - 40px);
   }
   .site-header {
-    padding: 19px 0 14px;
-    gap: 20px;
+    gap: 6px;
   }
   .site-header nav {
-    gap: 10px;
+    gap: 0 10px;
     flex-wrap: wrap;
-    font-size: 11px;
+    font-size: 12px;
   }
   .wordmark {
     font-size: 13px;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 29px;
-    padding: 48px 0 44px;
-  }
-  .hero h1 {
-    margin: 16px 0;
-    font-size: 52px;
-  }
-  .hero-subtitle {
-    font-size: 16px;
-  }
-  .location {
-    margin-top: 20px;
-  }
-  .intro {
-    padding-top: 0;
-    font-size: 15px;
-  }
-  .intro .intro-lead {
-    font-size: 21px;
-  }
-  .intro .text-link {
-    margin-top: 18px;
   }
   .section {
     padding: 30px 0 35px;
@@ -801,7 +732,7 @@ code {
     line-height: 1.35;
   }
   .project-row p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .row-arrow {
     font-size: 19px;
@@ -839,12 +770,16 @@ code {
   }
   .article-meta {
     display: flex;
-    gap: 18px;
+    gap: 12px 18px;
+    align-items: center;
+    padding-bottom: 20px;
     flex-wrap: wrap;
     border-bottom: 1px solid var(--line);
   }
-  .article-meta p {
-    margin: 0 0 18px;
+  .article-meta p,
+  .article-meta .tags,
+  .article-meta .actions {
+    margin: 0;
   }
   .prose {
     font-size: 15px;
@@ -900,11 +835,12 @@ code {
   }
 }
 @media print {
-  .site-header,
+  .masthead,
   .site-footer,
   .actions,
   .skip-link,
-  .theme-toggle {
+  .theme-toggle,
+  .atlas-toggle {
     display: none !important;
   }
   :root {
@@ -960,23 +896,4 @@ code {
 .footer-links .link-arrow {
   width: 10px;
   height: 10px;
-}
-
-.hero-identity {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 28px;
-  max-width: 330px;
-}
-.hero-portrait {
-  width: 72px;
-  height: 72px;
-  object-fit: cover;
-  flex: none;
-}
-.hero-background {
-  font-size: 11px;
-  line-height: 1.8;
-  color: var(--muted);
 }

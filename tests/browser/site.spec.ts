@@ -119,3 +119,88 @@ test('core pages meet automated WCAG 2.2 AA checks', async ({ page }) => {
     expect(result.violations, path).toEqual([]);
   }
 });
+
+test('atlas is optional, keyboard operable and independent of colour mode', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('/');
+  const atlas = page.getByRole('button', { name: 'Research atlas' });
+  const trail = page.getByRole('group', { name: 'Project trail' });
+  await expect(atlas).toHaveAttribute('aria-pressed', 'false');
+  await expect(trail).toBeHidden();
+  await atlas.press('Enter');
+  await expect(atlas).toHaveAttribute('aria-pressed', 'true');
+  await expect(trail.getByRole('link')).toHaveCount(3);
+  await trail.getByRole('link', { name: /Primary Vertex/ }).press('Enter');
+  await expect(page).toHaveURL(/projects\/cms-vertex-reconstruction\/$/);
+  await expect(atlas).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Switch colour theme' }).click();
+  await page
+    .getByRole('navigation')
+    .getByText('Projects', { exact: true })
+    .click();
+  const list = page.locator('.project-row');
+  const stops = trail.getByRole('link');
+  await expect(stops).toHaveCount(await list.count());
+  for (let i = 0; i < (await list.count()); i++) {
+    expect(await stops.nth(i).getAttribute('href')).toEqual(
+      await list.nth(i).getAttribute('href'),
+    );
+  }
+  await stops.first().click();
+  await expect(page.locator('.prose')).toBeVisible();
+  await page.reload();
+  await expect(atlas).toHaveAttribute('aria-pressed', 'true');
+  await atlas.press('Space');
+  await page.getByRole('link', { name: 'Michael Saxer — home' }).click();
+  await expect(trail).toBeHidden();
+  await expect(atlas).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('atlas works on the current page when storage is blocked', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('disabled');
+      },
+    }),
+  );
+  await page.goto('/');
+  const atlas = page.getByRole('button', { name: 'Research atlas' });
+  await atlas.click();
+  await expect(page.locator('.route')).toBeVisible();
+  await atlas.click();
+  await expect(page.locator('.parametric')).toBeVisible();
+});
+
+test('atlas navigation is accessible and fits the viewport', async ({
+  page,
+}) => {
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Research atlas' }).click();
+  for (const path of [
+    '/',
+    '/projects/',
+    '/projects/studytracker/',
+    '/about/',
+    '/notes/',
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('data-atlas', 'on');
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      path,
+    ).toBe(true);
+    const result = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(result.violations, path).toEqual([]);
+  }
+});
