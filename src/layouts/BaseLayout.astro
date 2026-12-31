@@ -226,6 +226,17 @@ const person = {
             localStorage.setItem('theme', root.dataset.theme);
           } catch {}
         });
+        // A cached page may predate a colour change made on another page.
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) {
+            try {
+              const theme = localStorage.getItem('theme');
+              if (theme === 'light' || theme === 'dark')
+                document.documentElement.dataset.theme = theme;
+              else delete document.documentElement.dataset.theme;
+            } catch {}
+          }
+        });
       }
     </script>
   </body>

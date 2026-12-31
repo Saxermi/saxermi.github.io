@@ -5,7 +5,7 @@ methods: ['Python', 'Elasticsearch', 'FAISS', 'BM25', 'MedCPT']
 title: 'Developing a Biomedical Retrieval-Augmented Generation System'
 description: 'Exploring the development of a scalable, reproducible Retrieval-Augmented Generation (RAG) system for biomedical question-answering, in collaboration with Linus Stuhlmann.'
 publication: 'https://doi.org/10.1109/SDS66131.2025.00029'
-pubDate: 'Oct 15 2024'
+pubDate: '2024-10-15'
 tags: ['biomedical', 'RAG', 'big data', 'machine learning']
 ---
 

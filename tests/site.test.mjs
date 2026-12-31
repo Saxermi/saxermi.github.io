@@ -104,3 +104,41 @@ test('public output contains no private contact links or email addresses', () =>
     /mailto:|tel:|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i,
   );
 });
+
+test('built colour preference script refreshes stale cached page state', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const script = [
+    ...read('dist/index.html').matchAll(
+      /<script type="module">([\s\S]*?)<\/script>/g,
+    ),
+  ].find((m) => m[1].includes('.theme-toggle'))?.[1];
+  assert.ok(script, 'built theme script');
+  const dataset = { theme: 'light' };
+  const preferences = new Map([['theme', 'dark']]);
+  const pageshow = [];
+  const button = { hidden: true, addEventListener() {}, setAttribute() {} };
+  runInNewContext(script, {
+    document: { documentElement: { dataset }, querySelector: () => button },
+    localStorage: { getItem: (key) => preferences.get(key) ?? null },
+    window: {
+      addEventListener: (type, callback) => {
+        if (type === 'pageshow') pageshow.push(callback);
+      },
+    },
+  });
+  pageshow.forEach((listener) => listener({ persisted: true }));
+  assert.equal(dataset.theme, 'dark');
+  preferences.delete('theme');
+  pageshow.forEach((listener) => listener({ persisted: true }));
+  assert.equal(dataset.theme, undefined);
+});
+
+test('legacy project publication days remain correct in the static output', () => {
+  for (const slug of ['biomedical-rag', 'speech-encoders']) {
+    assert.match(
+      read('dist/projects/' + slug + '/index.html'),
+      /15 October 2024/,
+      slug,
+    );
+  }
+});
