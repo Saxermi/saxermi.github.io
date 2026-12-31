@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectRoute from '../../components/ProjectRoute.astro';
 import ProjectList from '../../components/ProjectList.astro';
 import { getCollection } from 'astro:content';
 const projects = (await getCollection('project')).sort(
@@ -16,6 +17,7 @@ const projects = (await getCollection('project')).sort(
       particle collisions to understanding speech representations.
     </p>
   </header><div class="page-content">
+    <ProjectRoute projects={projects} map />
     <ProjectList projects={projects} />
   </div></BaseLayout
 >

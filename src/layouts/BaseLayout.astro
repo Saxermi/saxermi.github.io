@@ -4,6 +4,9 @@ import '../styles/global.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-800.css';
+import '@fontsource/barlow-condensed/latin-800-italic.css';
+import '../styles/editions.css';
 import { profile } from '../data/profile';
 interface Props {
   title: string;
@@ -83,58 +86,88 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <script is:inline>
       try {
+        if (localStorage.getItem('research-atlas') === 'on')
+          document.documentElement.dataset.atlas = 'on';
         const t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark')
           document.documentElement.dataset.theme = t;
       } catch {}
     </script>
   </head>
-  <body>
+  <body class:list={{ home: path === '/' }}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header shell">
-      <a class="wordmark" href="/" aria-label="Michael Saxer — home"
-        ><span class="brand-mark" aria-hidden="true">ms.</span><span
-          >Michael Saxer</span
-        ></a
-      >
-      <nav aria-label="Main navigation">
-        {
-          nav.map(([label, href]) => (
-            <a
-              href={href}
-              aria-current={
-                path.startsWith(href) ||
-                (href === '/about/' && path.startsWith('/cv/'))
-                  ? 'page'
-                  : undefined
-              }
-            >
-              {label}
-            </a>
-          ))
-        }
-      </nav>
-      <button
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch colour theme"
-        title="Switch colour theme"
-        hidden
-        ><svg
-          aria-hidden="true"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          ><circle cx="12" cy="12" r="4"></circle><path
-            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
-          ></path></svg
-        ></button
-      >
-    </header>
-    <main class="shell" id="main" tabindex="-1"><slot /></main>
+    <div class="masthead">
+      <header class="site-header shell">
+        <a class="wordmark" href="/" aria-label="Michael Saxer — home"
+          ><span class="brand-mark" aria-hidden="true">ms.</span><span
+            >Michael Saxer</span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          {
+            nav.map(([label, href]) => (
+              <a
+                href={href}
+                aria-current={
+                  path.startsWith(href) ||
+                  (href === '/about/' && path.startsWith('/cv/'))
+                    ? 'page'
+                    : undefined
+                }
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+        <button
+          class="atlas-toggle"
+          type="button"
+          hidden
+          aria-pressed="false"
+          aria-label={lang === 'de' ? 'Forschungsatlas' : 'Research atlas'}
+          title={lang === 'de'
+            ? 'Forschungsatlas ein- oder ausschalten'
+            : 'Toggle research atlas'}
+        >
+          <svg
+            aria-hidden="true"
+            width="24"
+            height="20"
+            viewBox="0 0 24 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+          >
+            <path d="M1 17 10 2l5 8 3-4 5 11H1Z M6 9l3 1 2-2 3 1 M15 10l-4 7"
+            ></path>
+          </svg>Atlas
+        </button>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch colour theme"
+          title="Switch colour theme"
+          hidden
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            ><circle cx="12" cy="12" r="4"></circle><path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            ></path></svg
+          ></button
+        >
+      </header>
+    </div>
+    <main class:list={{ shell: path !== '/' }} id="main" tabindex="-1">
+      <slot />
+    </main>
     <footer class="site-footer shell">
       <div><a class="footer-name" href="/">Michael Saxer</a></div><div
         class="footer-links"
@@ -152,6 +185,34 @@ const person = {
       </div><span class="footer-note">Built with care. Kept simple.</span>
     </footer>
     <script>
+      const atlas = document.querySelector<HTMLButtonElement>('.atlas-toggle');
+      if (atlas) {
+        const root = document.documentElement;
+        const displayAtlas = (enabled: boolean) => {
+          if (enabled) root.dataset.atlas = 'on';
+          else delete root.dataset.atlas;
+          atlas.setAttribute('aria-pressed', String(enabled));
+        };
+        displayAtlas(root.dataset.atlas === 'on');
+        atlas.hidden = false;
+        atlas.addEventListener('click', () => {
+          const enabled = !root.dataset.atlas;
+          displayAtlas(enabled);
+          try {
+            localStorage.setItem('research-atlas', enabled ? 'on' : 'off');
+          } catch {
+            // The switch still works on this page when storage is blocked.
+          }
+        });
+        // Back/forward cache restores the old DOM, including its old selection.
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) {
+            try {
+              displayAtlas(localStorage.getItem('research-atlas') === 'on');
+            } catch {}
+          }
+        });
+      }
       const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
       if (toggle) {
         toggle.hidden = false;
