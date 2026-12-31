@@ -4,7 +4,7 @@ lang: de
 category: Politics
 title: 'Das Bildungssystem neu denken'
 description: 'Dieser Blogpost präsentiert Ideen zur flexibleren Gestaltung des Bildungssystems, um es moderner und inklusiver zu machen.'
-pubDate: 'Nov 23 2023'
+pubDate: '2023-11-23'
 tags: ['Bildung', 'Politik']
 ---
 

@@ -6,7 +6,7 @@ title: 'Evaluating Transformer Layers in Speech Encoders for Speaker Identificat
 description: 'Exploring the effectiveness of Wav2Vec 2.0, XLS-R, and Whisper models in speaker identification tasks, with a focus on layer-wise performance.'
 document: 'https://github.com/slinusc/speaker_identification_evaluation/blob/main/Evaluating_the_Effectiveness_of_Transformer_Layers.pdf'
 repository: 'https://github.com/slinusc/speaker_identification_evaluation'
-pubDate: 'Oct 15 2024'
+pubDate: '2024-10-15'
 tags: ['speech processing', 'transformer', 'speaker identification']
 ---
 

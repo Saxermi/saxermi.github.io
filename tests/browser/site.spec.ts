@@ -204,3 +204,23 @@ test('atlas navigation is accessible and fits the viewport', async ({
     expect(result.violations, path).toEqual([]);
   }
 });
+
+test('colour choice is restored when a previous page returns from cache', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  // The browser restores this DOM from an earlier page, while preferences may
+  // have changed on a later page. Simulate that persisted pageshow event.
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = 'light';
+    localStorage.setItem('theme', 'dark');
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.evaluate(() => {
+    localStorage.removeItem('theme');
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+});

@@ -4,7 +4,7 @@ category: Scientific computing
 methods: ['C++', 'CMSSW', 'Deterministic annealing', 'ROOT']
 title: 'Optimizing Primary Vertex Reconstruction at CMS'
 description: 'Semester project and bachelor thesis at PSI on efficient primary-vertex reconstruction for the CMS experiment and the High-Luminosity LHC.'
-pubDate: 'Oct 15 2024'
+pubDate: '2024-10-15'
 badge: 'Thesis'
 tags: ['CMS', 'vertex reconstruction', 'CERN', 'PSI']
 period: 'August 2024 – June 2025'
